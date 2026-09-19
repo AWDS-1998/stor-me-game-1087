@@ -1,0 +1,242 @@
+# brick_breaker_kindle_cat_bat sections 5-6 — pristine
+        // ============================================================
+        // 5. SESSION CONTROL
+        // ============================================================
+
+        private void resetWorld() {
+            particles.clear();
+            floaters.clear();
+            score = 0;
+            newRecord = false;
+            shake = 0f;
+            bricks.clear();
+            lives = START_LIVES;
+            wave = 1;
+            paddleW = paddleWidth();
+            paddleX = w / 2f;
+            buildBricks();
+            resetBall();
+        }
+
+        private void startGame() {
+            resetWorld();
+            state = STATE_PLAY;
+            sfx.play(soundOn, Sfx.POWER);
+        }
+
+        private void endGame() {
+            if (state == STATE_OVER) {
+                return;
+            }
+            state = STATE_OVER;
+            shake = 3.6f * u;
+            if (score > best) {
+                best = score;
+                newRecord = true;
+                saveBest();
+            }
+            sfx.play(soundOn, Sfx.FAIL);
+        }
+
+        // --- difficulty curve -------------------------------------------------
+        private float paddleWidth() {
+            if (difficulty == 0) return 30f * u;
+            if (difficulty == 2) return 18f * u;
+            return 23f * u;
+        }
+
+        private float ballSpeed() {
+            float ramp = 1f + (wave - 1) * 0.08f;
+            if (difficulty == 0) return 80f * u * ramp;
+            if (difficulty == 2) return 116f * u * ramp;
+            return 96f * u * ramp;
+        }
+
+        private int brickRows() {
+            if (difficulty == 0) return 4;
+            if (difficulty == 2) return 6;
+            return 5;
+        }
+
+
+        // ============================================================
+        // 6. UPDATE (game specific)
+        // ============================================================
+
+        private void update(float dt) {
+            if (w <= 0f) {
+                // the first Choreographer frame can fire before onSizeChanged()
+                return;
+            }
+            updateParticles(dt);
+            updateFloaters(dt);
+            if (shake > 0f) {
+                shake -= shake * 6f * dt;
+                if (shake < 0.2f) shake = 0f;
+            }
+            if (state == STATE_MENU) {
+                updateAttract(dt);
+                return;
+            }
+            if (state != STATE_PLAY) {
+                return;
+            }
+            if (!launched) {
+                ballX = paddleX;
+                ballY = paddleY - paddleH - ballR;
+                return;
+            }
+            float step = dt;
+            for (int pass = 0; pass < 3; pass++) {
+                ballX += ballVX * step / 3f;
+                ballY += ballVY * step / 3f;
+                if (ballX < ballR) {
+                    ballX = ballR;
+                    ballVX = -ballVX;
+                    sfx.play(soundOn, Sfx.POP, 1.25f);
+                } else if (ballX > w - ballR) {
+                    ballX = w - ballR;
+                    ballVX = -ballVX;
+                    sfx.play(soundOn, Sfx.POP, 1.25f);
+                }
+                if (ballY < boardTop + ballR) {
+                    ballY = boardTop + ballR;
+                    ballVY = -ballVY;
+                    sfx.play(soundOn, Sfx.POP, 1.25f);
+                }
+                if (ballVY > 0f && ballY + ballR > paddleY && ballY - ballR < paddleY + paddleH
+                    && ballX > paddleX - paddleW / 2f - ballR
+                    && ballX < paddleX + paddleW / 2f + ballR) {
+                    ballY = paddleY - ballR;
+                    float offset = (ballX - paddleX) / (paddleW / 2f);
+                    if (offset > 1f) offset = 1f;
+                    if (offset < -1f) offset = -1f;
+                    double angle = -Math.PI / 2d + offset * 1.05d;
+                    float speed = ballSpeed();
+                    ballVX = (float) Math.cos(angle) * speed;
+                    ballVY = (float) Math.sin(angle) * speed;
+                    burst(ballX, paddleY, BrickBreakerStyle.HERO_COLOR, 5);
+                    sfx.play(soundOn, Sfx.LAND, 1.15f);
+                }
+                hitBricks();
+            }
+
+            if (ballY - ballR > h) {
+                lives--;
+                shake = 3f * u;
+                sfx.play(soundOn, Sfx.HIT);
+                if (lives <= 0) {
+                    endGame();
+                    return;
+                }
+                resetBall();
+            }
+
+            boolean cleared = true;
+            for (int i = 0; i < bricks.size(); i++) {
+                if (bricks.get(i).alive) {
+                    cleared = false;
+                    break;
+                }
+            }
+            if (cleared) {
+                wave++;
+                score += 50;
+                popText(w / 2f, h * 0.45f, "WAVE " + wave);
+                buildBricks();
+                resetBall();
+                sfx.play(soundOn, Sfx.POWER);
+            }
+        }
+
+        /** Idle animation behind the main menu. */
+        private void updateAttract(float dt) {
+            paddleX = w / 2f + (float) Math.sin(clock * 1.3f) * 18f * u;
+            ballX = paddleX;
+            ballY = paddleY - paddleH - ballR;
+        }
+
+        private void resetBall() {
+            launched = false;
+            paddleW = paddleWidth();
+            ballX = paddleX;
+            ballY = paddleY - paddleH - ballR;
+            ballVX = 0f;
+            ballVY = 0f;
+        }
+
+        private void launchBall() {
+            if (launched) {
+                return;
+            }
+            launched = true;
+            float speed = ballSpeed();
+            double angle = -Math.PI / 2d + (random.nextFloat() - 0.5f) * 0.7d;
+            ballVX = (float) Math.cos(angle) * speed;
+            ballVY = (float) Math.sin(angle) * speed;
+            sfx.play(soundOn, Sfx.WHOOSH);
+        }
+
+        private void buildBricks() {
+            bricks.clear();
+            int rows = brickRows();
+            int cols = 7;
+            float margin = 4f * u;
+            float bw = (w - margin * 2f) / cols;
+            float bh = 7f * u;
+            for (int r = 0; r < rows; r++) {
+                for (int c = 0; c < cols; c++) {
+                    Brick b = new Brick();
+                    b.left = margin + c * bw;
+                    b.top = boardTop + 6f * u + r * (bh + 1.6f * u);
+                    b.right = b.left + bw - 1.6f * u;
+                    b.bottom = b.top + bh;
+                    b.kind = r % 3;
+                    b.tough = r == 0 && difficulty == 2;
+                    b.alive = true;
+                    bricks.add(b);
+                }
+            }
+        }
+
+        private void hitBricks() {
+            for (int i = 0; i < bricks.size(); i++) {
+                Brick b = bricks.get(i);
+                if (!b.alive) {
+                    continue;
+                }
+                if (ballX + ballR < b.left || ballX - ballR > b.right
+                    || ballY + ballR < b.top || ballY - ballR > b.bottom) {
+                    continue;
+                }
+                float overlapLeft = ballX + ballR - b.left;
+                float overlapRight = b.right - (ballX - ballR);
+                float overlapTop = ballY + ballR - b.top;
+                float overlapBottom = b.bottom - (ballY - ballR);
+                float minX = Math.min(overlapLeft, overlapRight);
+                float minY = Math.min(overlapTop, overlapBottom);
+                if (minX < minY) {
+                    ballVX = -ballVX;
+                } else {
+                    ballVY = -ballVY;
+                }
+                if (b.tough) {
+                    b.tough = false;
+                    score += 5;
+                } else {
+                    b.alive = false;
+                    score += 10;
+                }
+                burst((b.left + b.right) / 2f, (b.top + b.bottom) / 2f, brickColor(b.kind), 10);
+                sfx.play(soundOn, Sfx.POP);
+                return;
+            }
+        }
+
+        private int brickColor(int kind) {
+            if (kind == 0) return BrickBreakerStyle.PROP_COLOR;
+            if (kind == 1) return BrickBreakerStyle.PROP_ALT;
+            return BrickBreakerStyle.BONUS_COLOR;
+        }
+
+

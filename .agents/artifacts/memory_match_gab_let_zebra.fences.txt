@@ -1,0 +1,206 @@
+        // ============================================================
+        // 5. SESSION CONTROL
+        // ============================================================
+
+        private void resetWorld() {
+            particles.clear();
+            floaters.clear();
+            score = 0;
+            newRecord = false;
+            shake = 0f;
+            roundNumber = 1;
+            lives = START_LIVES;
+            dealBoard();
+        }
+
+        private void startGame() {
+            resetWorld();
+            state = STATE_PLAY;
+            sfx.play(soundOn, Sfx.POWER);
+        }
+
+        private void endGame() {
+            if (state == STATE_OVER) {
+                return;
+            }
+            state = STATE_OVER;
+            shake = 3.6f * u;
+            if (score > best) {
+                best = score;
+                newRecord = true;
+                saveBest();
+            }
+            sfx.play(soundOn, Sfx.FAIL);
+        }
+
+        // --- difficulty curve -------------------------------------------------
+        private int boardColumns() {
+            return difficulty == 0 ? 3 : 4;
+        }
+
+        private int boardRows() {
+            if (difficulty == 0) return 4;
+            if (difficulty == 2) return 5;
+            return 4;
+        }
+
+        private float peekTime() {
+            if (difficulty == 0) return 2.2f;
+            if (difficulty == 2) return 0.9f;
+            return 1.5f;
+        }
+
+
+        // ============================================================
+        // 6. UPDATE (game specific)
+        // ============================================================
+
+        private void update(float dt) {
+            if (w <= 0f) {
+                // the first Choreographer frame can fire before onSizeChanged()
+                return;
+            }
+            updateParticles(dt);
+            updateFloaters(dt);
+            if (shake > 0f) {
+                shake -= shake * 6f * dt;
+                if (shake < 0.2f) shake = 0f;
+            }
+            if (state == STATE_MENU) {
+                updateAttract(dt);
+                return;
+            }
+            if (state != STATE_PLAY) {
+                return;
+            }
+            if (peekTimer > 0f) {
+                peekTimer -= dt;
+                for (int i = 0; i < symbols.length; i++) {
+                    flip[i] += (1f - flip[i]) * 8f * dt;
+                }
+                return;
+            }
+            for (int i = 0; i < symbols.length; i++) {
+                boolean faceUp = matched[i] || i == firstPick || i == secondPick;
+                float target = faceUp ? 1f : 0f;
+                flip[i] += (target - flip[i]) * 12f * dt;
+            }
+            if (revealTimer > 0f) {
+                revealTimer -= dt;
+                if (revealTimer <= 0f) {
+                    if (firstPick >= 0 && secondPick >= 0
+                        && symbols[firstPick] == symbols[secondPick]) {
+                        matched[firstPick] = true;
+                        matched[secondPick] = true;
+                        score += 20;
+                        popText((cardX(firstPick) + cardX(secondPick)) / 2f + cardW / 2f,
+                            cardY(firstPick), "+20");
+                        burst(cardX(firstPick) + cardW / 2f, cardY(firstPick) + cardH / 2f,
+                            MemoryMatchStyle.BONUS_COLOR, 14);
+                        sfx.play(soundOn, Sfx.COIN);
+                        if (allMatched()) {
+                            roundNumber++;
+                            score += 40;
+                            popText(w / 2f, h * 0.5f, "ROUND " + roundNumber);
+                            dealBoard();
+                        }
+                    } else {
+                        lives--;
+                        shake = 2.4f * u;
+                        sfx.play(soundOn, Sfx.HIT, 0.9f);
+                        if (lives <= 0) {
+                            endGame();
+                        }
+                    }
+                    firstPick = -1;
+                    secondPick = -1;
+                }
+            }
+        }
+
+        /** Idle animation behind the main menu. */
+        private void updateAttract(float dt) {
+            for (int i = 0; i < symbols.length; i++) {
+                float target = ((int) (clock * 1.6f) % symbols.length) == i ? 1f : 0f;
+                flip[i] += (target - flip[i]) * 5f * dt;
+            }
+        }
+
+        private void layoutBoard() {
+            cols = boardColumns();
+            rows = boardRows();
+            float availableW = w * 0.9f;
+            float availableH = h * 0.56f;
+            cardW = Math.min(availableW / cols, availableH / rows * 0.82f);
+            cardH = cardW * 1.22f;
+            boardLeft = (w - cardW * cols - 2f * u * (cols - 1)) / 2f;
+            boardTop = h * 0.22f;
+        }
+
+        private void dealBoard() {
+            layoutBoard();
+            int count = cols * rows;
+            if (count % 2 != 0) {
+                count--;
+            }
+            symbols = new int[count];
+            matched = new boolean[count];
+            flip = new float[count];
+            firstPick = -1;
+            secondPick = -1;
+            revealTimer = 0f;
+            int pairs = count / 2;
+            for (int i = 0; i < pairs; i++) {
+                symbols[i * 2] = i % 8;
+                symbols[i * 2 + 1] = i % 8;
+            }
+            for (int i = count - 1; i > 0; i--) {
+                int j = random.nextInt(i + 1);
+                int tmp = symbols[i];
+                symbols[i] = symbols[j];
+                symbols[j] = tmp;
+            }
+            peekTimer = peekTime();
+        }
+
+        private boolean allMatched() {
+            for (int i = 0; i < matched.length; i++) {
+                if (!matched[i]) {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        private float cardX(int index) {
+            return boardLeft + (index % cols) * (cardW + 2f * u);
+        }
+
+        private float cardY(int index) {
+            return boardTop + (index / cols) * (cardH + 2f * u);
+        }
+
+        private void pickCard(float x, float y) {
+            if (peekTimer > 0f || revealTimer > 0f) {
+                return;
+            }
+            for (int i = 0; i < symbols.length; i++) {
+                if (matched[i] || i == firstPick) {
+                    continue;
+                }
+                float cx = cardX(i);
+                float cy = cardY(i);
+                if (x < cx || x > cx + cardW || y < cy || y > cy + cardH) {
+                    continue;
+                }
+                sfx.play(soundOn, Sfx.CLICK, 1.1f);
+                if (firstPick < 0) {
+                    firstPick = i;
+                } else {
+                    secondPick = i;
+                    revealTimer = 0.65f;
+                }
+                return;
+            }
+        }
+

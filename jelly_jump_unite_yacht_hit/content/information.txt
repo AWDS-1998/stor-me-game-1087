@@ -1,0 +1,8 @@
+Full path of project : /Volumes/Lexar/desktop/projects/clickup/01-me/flutter-apps/three-apps/java/games/stor-me-game-1087/jelly_jump_unite_yacht_hit
+App version : 37.37.37
+App name : Jelly Jump Unite Yacht Hit
+Package name : com.jelly.jump.unite.yacht.hit
+Language : Java (Pure Android)
+########################
+Short description (80 chars) : 
+Long description (features from code) : 

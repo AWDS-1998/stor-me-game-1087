@@ -1,0 +1,8 @@
+Full path of project : /Volumes/Lexar/desktop/projects/clickup/01-me/flutter-apps/three-apps/java/games/stor-me-game-1087/color_switch_jet_zircon_glide
+App version : 37.37.37
+App name : Color Switch Jet Zircon Glide
+Package name : com.color.switch_.jet.zircon.glide
+Language : Java (Pure Android)
+########################
+Short description (80 chars) : 
+Long description (features from code) : 

@@ -1,0 +1,33 @@
+# Game Analysis: merge_2048_urn_xenops_tan
+
+- **Template / Genre**: `merge_2048` / Sliding number puzzle
+- **Props / Carriers**:
+  - Numbered tiles (`drawBlock` in `drawWorld` with pop animation)
+  - Empty tile sockets (`canvas.drawRoundRect`)
+  - Board frame (`drawWorld` background rounded rect)
+  - Background scenery: floating circles in `drawScenery`
+  - HUD: `drawScorePill`
+  - Dialog / Overlay: `drawPanel`, `drawButton`, `drawChip`, `drawBestRow`
+  - Particles: round sparks in `drawParticles`
+- **Draw Helpers**:
+  - `drawSky(Canvas)`
+  - `drawScenery(Canvas)`
+  - `drawWorld(Canvas)`
+  - `drawHud(Canvas)`
+  - `drawScorePill(Canvas, String)`
+  - `drawOverlay(Canvas)`
+  - `drawBestRow(Canvas, float)`
+  - `drawEyes(...)`
+  - `drawSmile(...)`
+  - `drawCloud(...)`
+  - `drawStarShape(...)`
+  - `drawHeart(...)`
+  - `drawShadowEllipse(...)`
+  - `drawBlock(Canvas, float, float, float, float, int, float)`
+  - `inkFor(float)`
+  - `drawPanel(Canvas, float, float)`
+  - `drawButton(Canvas, Button)`
+  - `drawChip(Canvas, Button, boolean)`
+  - `drawOutlinedText(...)`
+  - `getIcon(...)`
+  - `drawParticles(Canvas)`

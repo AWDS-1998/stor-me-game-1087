@@ -1,0 +1,8 @@
+Full path of project : /Volumes/Lexar/desktop/projects/clickup/01-me/flutter-apps/three-apps/java/games/stor-me-game-1087/merge_2048_urn_xenops_tan
+App version : 37.37.37
+App name : Merge 2048 Urn Xenops Tan
+Package name : com.merge.g2048.urn.xenops.tan
+Language : Java (Pure Android)
+########################
+Short description (80 chars) : 
+Long description (features from code) : 

@@ -1,0 +1,34 @@
+# Game Analysis: color_switch_jet_zircon_glide
+
+- **Template / Genre**: `color_switch` / Rotating colour ring obstacle game
+- **Props / Carriers**:
+  - Rotating obstacle rings (`drawRing` in `// --- game specific drawing ---`)
+  - Colour-change swatch orbs (`drawRing` swatch mode)
+  - Player ball with face expression (`drawWorld`, `drawEyes`)
+  - Background scenery: floating star dots in `drawScenery`
+  - HUD: `drawScorePill`
+  - Dialog / Overlay: `drawPanel`, `drawButton`, `drawChip`, `drawBestRow`
+  - Particles: round sparks in `drawParticles`
+- **Draw Helpers**:
+  - `drawRing(Canvas, Ring)`
+  - `drawSky(Canvas)`
+  - `drawScenery(Canvas)`
+  - `drawWorld(Canvas)`
+  - `drawHud(Canvas)`
+  - `drawScorePill(Canvas, String)`
+  - `drawOverlay(Canvas)`
+  - `drawBestRow(Canvas, float)`
+  - `drawEyes(...)`
+  - `drawSmile(...)`
+  - `drawCloud(...)`
+  - `drawStarShape(...)`
+  - `drawHeart(...)`
+  - `drawShadowEllipse(...)`
+  - `drawBlock(...)`
+  - `inkFor(float)`
+  - `drawPanel(Canvas, float, float)`
+  - `drawButton(Canvas, Button)`
+  - `drawChip(Canvas, Button, boolean)`
+  - `drawOutlinedText(...)`
+  - `getIcon(...)`
+  - `drawParticles(Canvas)`

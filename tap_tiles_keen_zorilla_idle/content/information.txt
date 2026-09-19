@@ -1,0 +1,8 @@
+Full path of project : /Volumes/Lexar/desktop/projects/clickup/01-me/flutter-apps/three-apps/java/games/stor-me-game-1087/tap_tiles_keen_zorilla_idle
+App version : 37.37.37
+App name : Tap Tiles Keen Zorilla Idle
+Package name : com.tap.tiles.keen.zorilla.idle
+Language : Java (Pure Android)
+########################
+Short description (80 chars) : 
+Long description (features from code) : 

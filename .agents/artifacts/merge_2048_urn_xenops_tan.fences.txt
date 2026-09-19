@@ -1,0 +1,196 @@
+        // ============================================================
+        // 5. SESSION CONTROL
+        // ============================================================
+
+        private void resetWorld() {
+            particles.clear();
+            floaters.clear();
+            score = 0;
+            newRecord = false;
+            shake = 0f;
+            layoutBoard();
+            grid = new int[size][size];
+            pop = new float[size][size];
+            spawnTile();
+            spawnTile();
+        }
+
+        private void startGame() {
+            resetWorld();
+            state = STATE_PLAY;
+            sfx.play(soundOn, Sfx.POWER);
+        }
+
+        private void endGame() {
+            if (state == STATE_OVER) {
+                return;
+            }
+            state = STATE_OVER;
+            shake = 3.6f * u;
+            if (score > best) {
+                best = score;
+                newRecord = true;
+                saveBest();
+            }
+            sfx.play(soundOn, Sfx.FAIL);
+        }
+
+        // --- difficulty curve -------------------------------------------------
+        private int boardSize() {
+            if (difficulty == 0) return 5;
+            return 4;
+        }
+
+        /** Hard mode drops more 4s, which fills the board faster. */
+        private float fourChance() {
+            if (difficulty == 0) return 0.05f;
+            if (difficulty == 2) return 0.35f;
+            return 0.15f;
+        }
+
+
+        // ============================================================
+        // 6. UPDATE (game specific)
+        // ============================================================
+
+        private void update(float dt) {
+            if (w <= 0f) {
+                // the first Choreographer frame can fire before onSizeChanged()
+                return;
+            }
+            updateParticles(dt);
+            updateFloaters(dt);
+            if (shake > 0f) {
+                shake -= shake * 6f * dt;
+                if (shake < 0.2f) shake = 0f;
+            }
+            if (state == STATE_MENU) {
+                updateAttract(dt);
+                return;
+            }
+            if (state != STATE_PLAY) {
+                return;
+            }
+            for (int r = 0; r < size; r++) {
+                for (int c = 0; c < size; c++) {
+                    pop[r][c] *= 0.88f;
+                }
+            }
+        }
+
+        /** Idle animation behind the main menu. */
+        private void updateAttract(float dt) {
+            for (int r = 0; r < size; r++) {
+                for (int c = 0; c < size; c++) {
+                    pop[r][c] *= 0.9f;
+                }
+            }
+        }
+
+        private void layoutBoard() {
+            size = boardSize();
+            float span = Math.min(w * 0.92f, h * 0.5f);
+            cellSize = span / size;
+            boardLeft = (w - cellSize * size) / 2f;
+            boardTop = h * 0.26f;
+        }
+
+        private void spawnTile() {
+            int free = 0;
+            for (int r = 0; r < size; r++) {
+                for (int c = 0; c < size; c++) {
+                    if (grid[r][c] == 0) free++;
+                }
+            }
+            if (free == 0) {
+                return;
+            }
+            int pick = random.nextInt(free);
+            for (int r = 0; r < size; r++) {
+                for (int c = 0; c < size; c++) {
+                    if (grid[r][c] != 0) continue;
+                    if (pick-- == 0) {
+                        grid[r][c] = random.nextFloat() < fourChance() ? 4 : 2;
+                        pop[r][c] = 1f;
+                        return;
+                    }
+                }
+            }
+        }
+
+        private void slide(int dirX, int dirY) {
+            movedThisTurn = false;
+            for (int pass = 0; pass < size; pass++) {
+                for (int r = 0; r < size; r++) {
+                    for (int c = 0; c < size; c++) {
+                        int rr = dirY > 0 ? size - 1 - r : r;
+                        int cc = dirX > 0 ? size - 1 - c : c;
+                        int value = grid[rr][cc];
+                        if (value == 0) continue;
+                        int nr = rr + dirY;
+                        int nc = cc + dirX;
+                        if (nr < 0 || nr >= size || nc < 0 || nc >= size) continue;
+                        if (grid[nr][nc] == 0) {
+                            grid[nr][nc] = value;
+                            grid[rr][cc] = 0;
+                            movedThisTurn = true;
+                        } else if (grid[nr][nc] == value && pop[nr][nc] < 0.9f && pop[rr][cc] < 0.9f) {
+                            grid[nr][nc] = value * 2;
+                            grid[rr][cc] = 0;
+                            pop[nr][nc] = 1f;
+                            score += value * 2;
+                            movedThisTurn = true;
+                            burst(tileX(nc) + cellSize / 2f, tileY(nr) + cellSize / 2f,
+                                tileColor(value * 2), 10);
+                        }
+                    }
+                }
+            }
+            if (movedThisTurn) {
+                spawnTile();
+                sfx.play(soundOn, Sfx.POP, 0.9f);
+                if (!hasMoves()) {
+                    endGame();
+                }
+            }
+        }
+
+        private boolean hasMoves() {
+            for (int r = 0; r < size; r++) {
+                for (int c = 0; c < size; c++) {
+                    if (grid[r][c] == 0) return true;
+                    if (c + 1 < size && grid[r][c] == grid[r][c + 1]) return true;
+                    if (r + 1 < size && grid[r][c] == grid[r + 1][c]) return true;
+                }
+            }
+            return false;
+        }
+
+        private float tileX(int col) {
+            return boardLeft + col * cellSize;
+        }
+
+        private float tileY(int row) {
+            return boardTop + row * cellSize;
+        }
+
+        private int tileColor(int value) {
+            int step = 0;
+            int v = value;
+            while (v > 2) {
+                v /= 2;
+                step++;
+            }
+            switch (step % 8) {
+                case 0: return Merge2048Style.PROP_ALT;
+                case 1: return Merge2048Style.HERO_COLOR;
+                case 2: return Merge2048Style.BONUS_COLOR;
+                case 3: return Merge2048Style.PROP_COLOR;
+                case 4: return Merge2048Style.HERO_SHADE;
+                case 5: return Merge2048Style.SCENE_FAR;
+                case 6: return Merge2048Style.BUTTON_COLOR;
+                default: return Merge2048Style.DANGER_COLOR;
+            }
+        }
+
+

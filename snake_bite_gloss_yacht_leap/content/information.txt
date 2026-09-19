@@ -1,0 +1,8 @@
+Full path of project : /Volumes/Lexar/desktop/projects/clickup/01-me/flutter-apps/three-apps/java/games/stor-me-game-1087/snake_bite_gloss_yacht_leap
+App version : 37.37.37
+App name : Snake Bite Gloss Yacht Leap
+Package name : com.snake.bite.gloss.yacht.leap
+Language : Java (Pure Android)
+########################
+Short description (80 chars) : 
+Long description (features from code) : 

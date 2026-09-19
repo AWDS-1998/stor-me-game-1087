@@ -1,0 +1,8 @@
+Full path of project : /Volumes/Lexar/desktop/projects/clickup/01-me/flutter-apps/three-apps/java/games/stor-me-game-1087/memory_match_gab_let_zebra
+App version : 37.37.37
+App name : Memory Match Gab Let Zebra
+Package name : com.memory.match.gab.let.zebra
+Language : Java (Pure Android)
+########################
+Short description (80 chars) : 
+Long description (features from code) : 

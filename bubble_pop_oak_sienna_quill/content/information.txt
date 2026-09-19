@@ -1,0 +1,8 @@
+Full path of project : /Volumes/Lexar/desktop/projects/clickup/01-me/flutter-apps/three-apps/java/games/stor-me-game-1087/bubble_pop_oak_sienna_quill
+App version : 37.37.37
+App name : Bubble Pop Oak Sienna Quill
+Package name : com.bubble.pop.oak.sienna.quill
+Language : Java (Pure Android)
+########################
+Short description (80 chars) : 
+Long description (features from code) : 

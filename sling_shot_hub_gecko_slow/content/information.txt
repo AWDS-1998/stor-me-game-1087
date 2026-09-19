@@ -1,0 +1,8 @@
+Full path of project : /Volumes/Lexar/desktop/projects/clickup/01-me/flutter-apps/three-apps/java/games/stor-me-game-1087/sling_shot_hub_gecko_slow
+App version : 37.37.37
+App name : Sling Shot Hub Gecko Slow
+Package name : com.sling.shot.hub.gecko.slow
+Language : Java (Pure Android)
+########################
+Short description (80 chars) : 
+Long description (features from code) : 

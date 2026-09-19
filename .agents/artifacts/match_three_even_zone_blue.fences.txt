@@ -1,0 +1,462 @@
+        // ============================================================
+        // 5. SESSION CONTROL
+        // ============================================================
+
+        private void resetWorld() {
+            particles.clear();
+            floaters.clear();
+            score = 0;
+            newRecord = false;
+            shake = 0f;
+            levelNumber = 1;
+            cascade = 0;
+            phase = PHASE_IDLE;
+            selRow = -1;
+            selCol = -1;
+            gemTypes = colourCount();
+            movesLeft = movesPerLevel();
+            targetScore = 1200;
+            fillBoard();
+        }
+
+        private void startGame() {
+            resetWorld();
+            state = STATE_PLAY;
+            sfx.play(soundOn, Sfx.POWER);
+        }
+
+        private void endGame() {
+            if (state == STATE_OVER) {
+                return;
+            }
+            state = STATE_OVER;
+            shake = 3.6f * u;
+            if (score > best) {
+                best = score;
+                newRecord = true;
+                saveBest();
+            }
+            sfx.play(soundOn, Sfx.FAIL);
+        }
+
+        // --- difficulty curve -------------------------------------------------
+        private int colourCount() {
+            if (difficulty == 0) return 5;
+            if (difficulty == 2) return 7;
+            return 6;
+        }
+
+        private int movesPerLevel() {
+            if (difficulty == 0) return 30;
+            if (difficulty == 2) return 20;
+            return 25;
+        }
+
+        /**
+         * Target growth stays under the average score a full move set can produce,
+         * so every level is winnable with sane play instead of luck.
+         */
+        private int nextTarget() {
+            return targetScore + 900 + levelNumber * 350;
+        }
+
+
+        // ============================================================
+        // 6. UPDATE (game specific)
+        // ============================================================
+
+        private void update(float dt) {
+            if (w <= 0f) {
+                // the first Choreographer frame can fire before onSizeChanged()
+                return;
+            }
+            updateParticles(dt);
+            updateFloaters(dt);
+            if (shake > 0f) {
+                shake -= shake * 6f * dt;
+                if (shake < 0.2f) shake = 0f;
+            }
+            if (state == STATE_MENU) {
+                updateAttract(dt);
+                return;
+            }
+            if (state != STATE_PLAY) {
+                return;
+            }
+            for (int r = 0; r < ROWS; r++) {
+                for (int c = 0; c < COLS; c++) {
+                    if (popScale[r][c] > 0f && !doomed[r][c]) {
+                        popScale[r][c] -= dt * 4f;
+                        if (popScale[r][c] < 0f) popScale[r][c] = 0f;
+                    }
+                }
+            }
+            if (phase == PHASE_SWAP) {
+                swapProgress += dt * 7f;
+                if (swapProgress >= 1f) {
+                    applySwap();
+                }
+                return;
+            }
+            if (phase == PHASE_CLEAR) {
+                clearTimer -= dt;
+                for (int r = 0; r < ROWS; r++) {
+                    for (int c = 0; c < COLS; c++) {
+                        if (doomed[r][c]) {
+                            popScale[r][c] = Math.max(0f, clearTimer / 0.2f);
+                        }
+                    }
+                }
+                if (clearTimer <= 0f) {
+                    removeDoomed();
+                }
+                return;
+            }
+            if (phase == PHASE_FALL) {
+                boolean settled = true;
+                for (int r = 0; r < ROWS; r++) {
+                    for (int c = 0; c < COLS; c++) {
+                        if (fallOffset[r][c] > 0.5f) {
+                            fallOffset[r][c] -= (fallOffset[r][c] + cellSize * 0.6f) * 9f * dt;
+                            if (fallOffset[r][c] < 0.5f) fallOffset[r][c] = 0f;
+                            else settled = false;
+                        }
+                    }
+                }
+                if (settled) {
+                    if (markMatches()) {
+                        cascade++;
+                        beginClear();
+                    } else {
+                        cascade = 0;
+                        phase = PHASE_IDLE;
+                        ensurePlayable();
+                        checkProgress();
+                    }
+                }
+            }
+        }
+
+        /** Idle animation behind the main menu. */
+        private void updateAttract(float dt) {
+            for (int r = 0; r < ROWS; r++) {
+                for (int c = 0; c < COLS; c++) {
+                    popScale[r][c] *= 0.94f;
+                }
+            }
+        }
+
+        private void fillBoard() {
+            for (int r = 0; r < ROWS; r++) {
+                for (int c = 0; c < COLS; c++) {
+                    fallOffset[r][c] = 0f;
+                    popScale[r][c] = 0f;
+                    doomed[r][c] = false;
+                    do {
+                        gems[r][c] = random.nextInt(gemTypes);
+                    } while (startsRun(r, c));
+                }
+            }
+            ensurePlayable();
+        }
+
+        /** Avoids dealing a board that already contains matches. */
+        private boolean startsRun(int r, int c) {
+            int v = gems[r][c];
+            if (c >= 2 && gems[r][c - 1] == v && gems[r][c - 2] == v) return true;
+            if (r >= 2 && gems[r - 1][c] == v && gems[r - 2][c] == v) return true;
+            return false;
+        }
+
+        private float gemX(int col) {
+            return boardLeft + col * cellSize + cellSize / 2f;
+        }
+
+        private float gemY(int row) {
+            return boardTop + row * cellSize + cellSize / 2f;
+        }
+
+        private void beginSwap(int r1, int c1, int r2, int c2, boolean back) {
+            swapRowA = r1;
+            swapColA = c1;
+            swapRowB = r2;
+            swapColB = c2;
+            swapProgress = 0f;
+            swapBack = back;
+            phase = PHASE_SWAP;
+            sfx.play(soundOn, Sfx.WHOOSH, 1.6f);
+        }
+
+        private void applySwap() {
+            int tmp = gems[swapRowA][swapColA];
+            gems[swapRowA][swapColA] = gems[swapRowB][swapColB];
+            gems[swapRowB][swapColB] = tmp;
+            phase = PHASE_IDLE;
+            if (swapBack) {
+                return;
+            }
+            if (markMatches()) {
+                movesLeft--;
+                cascade = 1;
+                beginClear();
+            } else {
+                beginSwap(swapRowA, swapColA, swapRowB, swapColB, true);
+                sfx.play(soundOn, Sfx.CLICK, 0.7f);
+            }
+        }
+
+        /** Flags every gem that belongs to a run of three or more. */
+        private boolean markMatches() {
+            boolean found = false;
+            for (int r = 0; r < ROWS; r++) {
+                for (int c = 0; c < COLS; c++) {
+                    doomed[r][c] = false;
+                }
+            }
+            for (int r = 0; r < ROWS; r++) {
+                int run = 1;
+                for (int c = 1; c <= COLS; c++) {
+                    boolean same = c < COLS && gems[r][c] >= 0 && gems[r][c] == gems[r][c - 1];
+                    if (same) {
+                        run++;
+                        continue;
+                    }
+                    if (run >= 3) {
+                        for (int k = c - run; k < c; k++) doomed[r][k] = true;
+                        found = true;
+                    }
+                    run = 1;
+                }
+            }
+            for (int c = 0; c < COLS; c++) {
+                int run = 1;
+                for (int r = 1; r <= ROWS; r++) {
+                    boolean same = r < ROWS && gems[r][c] >= 0 && gems[r][c] == gems[r - 1][c];
+                    if (same) {
+                        run++;
+                        continue;
+                    }
+                    if (run >= 3) {
+                        for (int k = r - run; k < r; k++) doomed[k][c] = true;
+                        found = true;
+                    }
+                    run = 1;
+                }
+            }
+            if (found) {
+                expandBombs();
+            }
+            return found;
+        }
+
+        /** A cleared bomb takes its 3x3 neighbourhood with it. */
+        private void expandBombs() {
+            boolean again = true;
+            while (again) {
+                again = false;
+                for (int r = 0; r < ROWS; r++) {
+                    for (int c = 0; c < COLS; c++) {
+                        if (!doomed[r][c] || gems[r][c] != BOMB) {
+                            continue;
+                        }
+                        for (int dr = -1; dr <= 1; dr++) {
+                            for (int dc = -1; dc <= 1; dc++) {
+                                int nr = r + dr;
+                                int nc = c + dc;
+                                if (nr < 0 || nr >= ROWS || nc < 0 || nc >= COLS || doomed[nr][nc]) {
+                                    continue;
+                                }
+                                doomed[nr][nc] = true;
+                                if (gems[nr][nc] == BOMB) {
+                                    again = true;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        private void beginClear() {
+            phase = PHASE_CLEAR;
+            clearTimer = 0.2f;
+            int count = 0;
+            for (int r = 0; r < ROWS; r++) {
+                for (int c = 0; c < COLS; c++) {
+                    if (doomed[r][c]) {
+                        count++;
+                        burst(gemX(c), gemY(r), gemColor(gems[r][c]), gems[r][c] == BOMB ? 18 : 7);
+                    }
+                }
+            }
+            int gain = count * 20 * cascade;
+            score += gain;
+            popText(w / 2f, boardTop - 4f * u,
+                cascade > 1 ? "COMBO x" + cascade + "  +" + gain : "+" + gain);
+            sfx.play(soundOn, count >= 6 ? Sfx.POWER : Sfx.POP,
+                count >= 6 ? 1f : 0.9f + Math.min(cascade, 5) * 0.12f);
+        }
+
+        private void removeDoomed() {
+            // a run of four or more leaves a bomb behind on one of its cells
+            int cleared = 0;
+            int bombRow = -1;
+            int bombCol = -1;
+            for (int r = 0; r < ROWS; r++) {
+                for (int c = 0; c < COLS; c++) {
+                    if (doomed[r][c]) {
+                        cleared++;
+                        bombRow = r;
+                        bombCol = c;
+                    }
+                }
+            }
+            for (int r = 0; r < ROWS; r++) {
+                for (int c = 0; c < COLS; c++) {
+                    if (doomed[r][c]) {
+                        gems[r][c] = -1;
+                        doomed[r][c] = false;
+                        popScale[r][c] = 0f;
+                    }
+                }
+            }
+            if (cleared >= 5 && bombRow >= 0) {
+                gems[bombRow][bombCol] = BOMB;
+                popScale[bombRow][bombCol] = 1f;
+            }
+            dropAndRefill();
+        }
+
+        private void dropAndRefill() {
+            for (int c = 0; c < COLS; c++) {
+                int write = ROWS - 1;
+                for (int r = ROWS - 1; r >= 0; r--) {
+                    if (gems[r][c] < 0) {
+                        continue;
+                    }
+                    if (write != r) {
+                        gems[write][c] = gems[r][c];
+                        fallOffset[write][c] = (write - r) * cellSize;
+                        gems[r][c] = -1;
+                    }
+                    write--;
+                }
+                int spawn = write;
+                while (write >= 0) {
+                    gems[write][c] = random.nextInt(gemTypes);
+                    fallOffset[write][c] = (spawn - write + 1) * cellSize + cellSize;
+                    write--;
+                }
+            }
+            phase = PHASE_FALL;
+        }
+
+        private boolean hasMove() {
+            for (int r = 0; r < ROWS; r++) {
+                for (int c = 0; c < COLS; c++) {
+                    if (c + 1 < COLS && wouldMatch(r, c, r, c + 1)) return true;
+                    if (r + 1 < ROWS && wouldMatch(r, c, r + 1, c)) return true;
+                }
+            }
+            return false;
+        }
+
+        private boolean wouldMatch(int r1, int c1, int r2, int c2) {
+            int tmp = gems[r1][c1];
+            gems[r1][c1] = gems[r2][c2];
+            gems[r2][c2] = tmp;
+            boolean match = runAt(r1, c1) || runAt(r2, c2);
+            tmp = gems[r1][c1];
+            gems[r1][c1] = gems[r2][c2];
+            gems[r2][c2] = tmp;
+            return match;
+        }
+
+        private boolean runAt(int r, int c) {
+            int v = gems[r][c];
+            if (v < 0) return false;
+            int count = 1;
+            for (int k = c - 1; k >= 0 && gems[r][k] == v; k--) count++;
+            for (int k = c + 1; k < COLS && gems[r][k] == v; k++) count++;
+            if (count >= 3) return true;
+            count = 1;
+            for (int k = r - 1; k >= 0 && gems[k][c] == v; k--) count++;
+            for (int k = r + 1; k < ROWS && gems[k][c] == v; k++) count++;
+            return count >= 3;
+        }
+
+        /** A board with no legal swap is reshuffled instead of ending the run. */
+        private void ensurePlayable() {
+            int guard = 0;
+            while (!hasMove() && guard++ < 40) {
+                for (int r = 0; r < ROWS; r++) {
+                    for (int c = 0; c < COLS; c++) {
+                        int r2 = random.nextInt(ROWS);
+                        int c2 = random.nextInt(COLS);
+                        int tmp = gems[r][c];
+                        gems[r][c] = gems[r2][c2];
+                        gems[r2][c2] = tmp;
+                    }
+                }
+                popText(w / 2f, h * 0.5f, "SHUFFLE");
+            }
+        }
+
+        private void checkProgress() {
+            if (score >= targetScore) {
+                levelNumber++;
+                targetScore = nextTarget();
+                movesLeft = movesPerLevel();
+                popText(w / 2f, h * 0.45f, "LEVEL " + levelNumber);
+                sfx.play(soundOn, Sfx.POWER);
+                return;
+            }
+            if (movesLeft <= 0) {
+                endGame();
+            }
+        }
+
+        private void pick(float x, float y) {
+            if (phase != PHASE_IDLE) {
+                return;
+            }
+            int c = (int) ((x - boardLeft) / cellSize);
+            int r = (int) ((y - boardTop) / cellSize);
+            if (r < 0 || r >= ROWS || c < 0 || c >= COLS) {
+                selRow = -1;
+                selCol = -1;
+                return;
+            }
+            if (selRow < 0) {
+                selRow = r;
+                selCol = c;
+                popScale[r][c] = 1f;
+                sfx.play(soundOn, Sfx.CLICK, 1.2f);
+                return;
+            }
+            int distance = Math.abs(selRow - r) + Math.abs(selCol - c);
+            if (distance == 1) {
+                beginSwap(selRow, selCol, r, c, false);
+                selRow = -1;
+                selCol = -1;
+            } else {
+                selRow = r;
+                selCol = c;
+                popScale[r][c] = 1f;
+            }
+        }
+
+        private int gemColor(int type) {
+            switch (type) {
+                case 0: return MatchThreeStyle.PROP_COLOR;
+                case 1: return MatchThreeStyle.PROP_ALT;
+                case 2: return MatchThreeStyle.BONUS_COLOR;
+                case 3: return MatchThreeStyle.HERO_COLOR;
+                case 4: return MatchThreeStyle.SCENE_FAR;
+                case 5: return MatchThreeStyle.BUTTON_COLOR;
+                case 6: return MatchThreeStyle.HERO_SHADE;
+                case BOMB: return MatchThreeStyle.DANGER_COLOR;
+                default: return MatchThreeStyle.PROP_COLOR;
+            }
+        }
+

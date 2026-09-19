@@ -1,0 +1,8 @@
+Full path of project : /Volumes/Lexar/desktop/projects/clickup/01-me/flutter-apps/three-apps/java/games/stor-me-game-1087/fruit_slice_even_lac_dale
+App version : 37.37.37
+App name : Fruit Slice Even Lac Dale
+Package name : com.fruit.slice.even.lac.dale
+Language : Java (Pure Android)
+########################
+Short description (80 chars) : 
+Long description (features from code) : 

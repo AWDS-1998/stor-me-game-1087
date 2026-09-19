@@ -1,0 +1,57 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+        <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#124431"/>
+      <stop offset="100%" style="stop-color:#253b10"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="30%" r="60%">
+      <stop offset="0%" style="stop-color:white;stop-opacity:0.25"/>
+      <stop offset="100%" style="stop-color:white;stop-opacity:0"/>
+    </radialGradient>
+    <radialGradient id="centerGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#56D85B;stop-opacity:0.18"/>
+      <stop offset="100%" style="stop-color:#56D85B;stop-opacity:0"/>
+    </radialGradient>
+    <linearGradient id="glassBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:white;stop-opacity:0.35"/>
+      <stop offset="35%" style="stop-color:white;stop-opacity:0.05"/>
+      <stop offset="100%" style="stop-color:white;stop-opacity:0.18"/>
+    </linearGradient>
+    <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="white" fill-opacity="0.08"/>
+    </pattern>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000000" flood-opacity="0.4"/>
+    </filter>
+    <filter id="cardShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+  
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <rect width="512" height="512" fill="url(#glow)"/>
+  <rect width="512" height="512" fill="url(#dotGrid)"/>
+  
+  <circle cx="304" cy="446" r="63" fill="#56D85B" opacity="0.250" />
+  <circle cx="286" cy="66" r="55" fill="#56D85B" opacity="0.315" />
+  <polygon points="181,136 265,262 97,262" fill="#000000" opacity="0.113" />
+  <polygon points="261,-19 351,116 171,116" fill="#56D85B" opacity="0.164" />
+  <rect x="147" y="37" width="49" height="49" rx="9" fill="#FFFFFF" opacity="0.153" transform="rotate(73 171 61)" />
+  
+  <circle cx="256" cy="256" r="200" fill="url(#centerGlow)"/>
+  
+  <rect x="96" y="96" width="320" height="320" rx="72" fill="white" fill-opacity="0.05" filter="url(#cardShadow)"/>
+  <rect x="96" y="96" width="320" height="320" rx="72" fill="none" stroke="url(#glassBorder)" stroke-width="2.5"/>
+  
+  <circle cx="256" cy="256" r="110" fill="white" opacity="0.10"/>
+  
+  <g filter="url(#shadow)" transform="translate(256, 256) scale(1.05) translate(-256, -256)">
+    
+    <rect x="40" y="380" width="432" height="30" rx="15" fill="#E2E8F0"/>
+    <circle cx="220" cy="290" r="96" fill="#FFFFFF"/>
+    <polygon points="132,268 60,226 74,332" fill="#56D85B"/>
+    <circle cx="256" cy="264" r="28" fill="#FFFFFF"/><circle cx="262" cy="268" r="13" fill="#1a1a22"/>
+    <rect x="352" y="246" width="42" height="134" rx="20" fill="#56D85B"/>
+    <rect x="316" y="286" width="46" height="30" rx="15" fill="#56D85B"/>
+  </g>
+</svg>

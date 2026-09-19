@@ -1,0 +1,8 @@
+Full path of project : /Volumes/Lexar/desktop/projects/clickup/01-me/flutter-apps/three-apps/java/games/stor-me-game-1087/block_puzzle_heron_yard_yolk
+App version : 37.37.37
+App name : Block Puzzle Heron Yard Yolk
+Package name : com.block.puzzle.heron.yard.yolk
+Language : Java (Pure Android)
+########################
+Short description (80 chars) : 
+Long description (features from code) : 

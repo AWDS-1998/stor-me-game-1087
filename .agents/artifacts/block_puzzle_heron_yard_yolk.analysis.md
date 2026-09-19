@@ -1,0 +1,35 @@
+# Game Analysis: block_puzzle_heron_yard_yolk
+
+- **Template / Genre**: `block_puzzle` / Falling block tetromino arcade
+- **Props / Carriers**:
+  - Tetromino blocks & ghost outline (`drawPieceCell` in `// --- game specific drawing ---`)
+  - Next & Hold preview piece grids (`drawMiniPiece`)
+  - Board enclosure & grid cells (`drawWorld`)
+  - Scenery: floating circular blobs in `drawScenery`
+  - HUD: `drawScorePill`, LV & Lines text counters
+  - Dialog / Overlay: `drawPanel`, `drawButton`, `drawChip`, `drawBestRow`
+  - Particles: round sparks in `drawParticles`
+- **Draw Helpers**:
+  - `drawPieceCell(Canvas, int, int, int, boolean)`
+  - `drawMiniPiece(Canvas, int, float, float, float)`
+  - `drawSky(Canvas)`
+  - `drawScenery(Canvas)`
+  - `drawWorld(Canvas)`
+  - `drawHud(Canvas)`
+  - `drawScorePill(Canvas, String)`
+  - `drawOverlay(Canvas)`
+  - `drawBestRow(Canvas, float)`
+  - `drawEyes(...)`
+  - `drawSmile(...)`
+  - `drawCloud(...)`
+  - `drawStarShape(...)`
+  - `drawHeart(...)`
+  - `drawShadowEllipse(...)`
+  - `drawBlock(...)`
+  - `inkFor(float)`
+  - `drawPanel(Canvas, float, float)`
+  - `drawButton(Canvas, Button)`
+  - `drawChip(Canvas, Button, boolean)`
+  - `drawOutlinedText(...)`
+  - `getIcon(...)`
+  - `drawParticles(Canvas)`

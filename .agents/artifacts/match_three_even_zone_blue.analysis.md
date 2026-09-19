@@ -1,0 +1,33 @@
+# Game Analysis: match_three_even_zone_blue
+
+- **Template / Genre**: `match_three` / Grid swap match-3 arcade
+- **Props / Carriers**:
+  - 8 Gem shapes (`drawGem` in `// --- game specific drawing ---`): orb, rounded square, star, triangle, diamond, heart, cosmic bomb, oval
+  - Board enclosure & checkerboard grid cells (`drawWorld`)
+  - Scenery: floating planet orbs in `drawScenery`
+  - HUD: `drawScorePill`, Moves counter, Goal counter, progress bar
+  - Dialog / Overlay: `drawPanel`, `drawButton`, `drawChip`, `drawBestRow`
+  - Particles: round sparks in `drawParticles`
+- **Draw Helpers**:
+  - `drawGem(Canvas, int, float, float, float)`
+  - `drawSky(Canvas)`
+  - `drawScenery(Canvas)`
+  - `drawWorld(Canvas)`
+  - `drawHud(Canvas)`
+  - `drawScorePill(Canvas, String)`
+  - `drawOverlay(Canvas)`
+  - `drawBestRow(Canvas, float)`
+  - `drawEyes(...)`
+  - `drawSmile(...)`
+  - `drawCloud(...)`
+  - `drawStarShape(...)`
+  - `drawHeart(...)`
+  - `drawShadowEllipse(...)`
+  - `drawBlock(...)`
+  - `inkFor(float)`
+  - `drawPanel(Canvas, float, float)`
+  - `drawButton(Canvas, Button)`
+  - `drawChip(Canvas, Button, boolean)`
+  - `drawOutlinedText(...)`
+  - `getIcon(...)`
+  - `drawParticles(Canvas)`

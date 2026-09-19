@@ -1,0 +1,142 @@
+        // ============================================================
+        // 5. SESSION CONTROL
+        // ============================================================
+
+        private void resetWorld() {
+            particles.clear();
+            floaters.clear();
+            score = 0;
+            newRecord = false;
+            shake = 0f;
+            meteors.clear();
+            lives = START_LIVES;
+            shipX = w / 2f;
+            targetX = w / 2f;
+            spawnTimer = 0.8f;
+            steering = false;
+        }
+
+        private void startGame() {
+            resetWorld();
+            state = STATE_PLAY;
+            sfx.play(soundOn, Sfx.POWER);
+        }
+
+        private void endGame() {
+            if (state == STATE_OVER) {
+                return;
+            }
+            state = STATE_OVER;
+            shake = 3.6f * u;
+            if (score > best) {
+                best = score;
+                newRecord = true;
+                saveBest();
+            }
+            sfx.play(soundOn, Sfx.FAIL);
+        }
+
+        // --- difficulty curve -------------------------------------------------
+        private float fallSpeed() {
+            float ramp = 1f + Math.min(score, 300) * 0.0025f;
+            if (difficulty == 0) return 48f * u * ramp;
+            if (difficulty == 2) return 78f * u * ramp;
+            return 62f * u * ramp;
+        }
+
+        private float spawnInterval() {
+            float ramp = Math.max(0.45f, 1f - score * 0.002f);
+            if (difficulty == 0) return 0.85f * ramp;
+            if (difficulty == 2) return 0.42f * ramp;
+            return 0.62f * ramp;
+        }
+
+        private float starChance() {
+            return difficulty == 2 ? 0.16f : 0.24f;
+        }
+
+
+        // ============================================================
+        // 6. UPDATE (game specific)
+        // ============================================================
+
+        private void update(float dt) {
+            if (w <= 0f) {
+                // the first Choreographer frame can fire before onSizeChanged()
+                return;
+            }
+            updateParticles(dt);
+            updateFloaters(dt);
+            if (shake > 0f) {
+                shake -= shake * 6f * dt;
+                if (shake < 0.2f) shake = 0f;
+            }
+            if (state == STATE_MENU) {
+                updateAttract(dt);
+                return;
+            }
+            if (state != STATE_PLAY) {
+                return;
+            }
+            starScroll = (starScroll + fallSpeed() * 0.25f * dt) % h;
+            shipX += (targetX - shipX) * 12f * dt;
+            if (shipX < shipR) shipX = shipR;
+            if (shipX > w - shipR) shipX = w - shipR;
+
+            spawnTimer -= dt;
+            if (spawnTimer <= 0f) {
+                Meteor m = new Meteor();
+                m.star = random.nextFloat() < starChance();
+                m.radius = m.star ? 4.2f * u : (5f + random.nextFloat() * 4.5f) * u;
+                m.x = m.radius + random.nextFloat() * (w - m.radius * 2f);
+                m.y = -m.radius * 2f;
+                m.spin = (random.nextFloat() - 0.5f) * 3f;
+                m.drift = (random.nextFloat() - 0.5f) * 18f * u;
+                meteors.add(m);
+                spawnTimer = spawnInterval();
+            }
+
+            float speed = fallSpeed();
+            for (int i = meteors.size() - 1; i >= 0; i--) {
+                Meteor m = meteors.get(i);
+                m.y += speed * dt * (m.star ? 0.85f : 1f);
+                m.x += m.drift * dt;
+                m.rotation += m.spin * dt;
+                if (m.y - m.radius > h) {
+                    meteors.remove(i);
+                    if (!m.star) {
+                        score += 1;
+                    }
+                    continue;
+                }
+                float dx = m.x - shipX;
+                float dy = m.y - shipY;
+                float reach = m.radius + shipR * 0.78f;
+                if (dx * dx + dy * dy > reach * reach) {
+                    continue;
+                }
+                meteors.remove(i);
+                if (m.star) {
+                    score += 10;
+                    popText(m.x, m.y, "+10");
+                    burst(m.x, m.y, MeteorDodgeStyle.BONUS_COLOR, 14);
+                    sfx.play(soundOn, Sfx.COIN);
+                } else {
+                    lives--;
+                    shake = 4f * u;
+                    burst(m.x, m.y, MeteorDodgeStyle.DANGER_COLOR, 22);
+                    sfx.play(soundOn, Sfx.HIT);
+                    if (lives <= 0) {
+                        endGame();
+                        return;
+                    }
+                }
+            }
+        }
+
+        /** Idle animation behind the main menu. */
+        private void updateAttract(float dt) {
+            starScroll = (starScroll + 12f * u * dt) % h;
+            shipX = w / 2f + (float) Math.sin(clock * 1.3f) * 16f * u;
+        }
+

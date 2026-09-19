@@ -1,0 +1,23 @@
+# Game Analysis: memory_match_gab_let_zebra
+
+- **Template / Genre**: `memory_match` / Card matching memory puzzle
+- **Props / Carriers**:
+  - Memory cards (`drawBlock` in `drawWorld`): card fronts, backs, flip squeeze animation
+  - 8 Card Symbols in `drawSymbol`: circle, star (`drawStarShape`), heart (`drawHeart`), round rect, triangle/arrow, teardrop/diamond, crescent/drop
+  - Life hearts in HUD: `drawHeart`
+  - HUD Pill: `drawScorePill` with dark backing and text
+  - Dialog / Overlay: `drawPanel`, `drawButton`, `drawChip`, `drawBestRow`
+  - Background scenery: floating circular orbs in `drawScenery`
+  - Particles: circular sparks in `drawParticles`
+- **Draw Helpers**:
+  - `drawScenery(Canvas)`
+  - `drawWorld(Canvas)`
+  - `drawSymbol(Canvas, int, float, float, float)`
+  - `drawScorePill(Canvas, String)`
+  - `drawHud(Canvas)`
+  - `drawPanel(Canvas, float, float)`
+  - `drawButton(Canvas, Button)`
+  - `drawChip(Canvas, Button, boolean)`
+  - `drawBlock(Canvas, float, float, float, float, int, float)`
+  - `drawParticles(Canvas)`
+  - `inkFor(float)`

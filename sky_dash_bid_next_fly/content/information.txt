@@ -1,0 +1,8 @@
+Full path of project : /Volumes/Lexar/desktop/projects/clickup/01-me/flutter-apps/three-apps/java/games/stor-me-game-1087/sky_dash_bid_next_fly
+App version : 37.37.37
+App name : Sky Dash Bid Next Fly
+Package name : com.sky.dash.bid.next.fly
+Language : Java (Pure Android)
+########################
+Short description (80 chars) : 
+Long description (features from code) : 

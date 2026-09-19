@@ -93,7 +93,33 @@ background motif family or the same button corner language.
 
 | # | Batch | Module | Game template | artKey/modifier | 3 non-colour differences | Date |
 |---|---|---|---|---|---|---|
-| _(append one row per passed module)_ | | | | | | |
+| 1 | 1087 | jelly_jump_unite_yacht_hit | jelly_jump | glossy-candy/pulse-idle | Floating translucent candy bubbles & radial sheen; Pill-shaped candy platforms with curved top gloss reflection bands; Candy pill dialog cards and buttons with curved gloss highlight strips | 2026-09-19 |
+| 2 | 1087 | sky_dash_bid_next_fly | sky_dash | sticker-pop/wide-hud | Scattered floating confetti diamonds & stars; Die-cut sticker props with dual white outer / dark inner border; Full-width top banner wide-HUD with vertical divider ticks | 2026-09-19 |
+| 3 | 1087 | fruit_slice_even_lac_dale | fruit_slice | jungle-block/ink-heavy | Layered canopy jungle leaves & foliage banks; Heavy dual-ink organic fruit bodies with seed pips; Leaf-notch corner dialog cards and buttons with heavy double ink | 2026-09-19 |
+| 4 | 1087 | block_stack_panda_krill_aim | block_stack | chalkboard/mega-simple | Mega-simple halved background chalk dust count (7 large 2.2u dots); Mega-simple minimalist chalk slabs (single pure rect + single chalk glint, 0px radius); Boxy dialog cards and buttons with single solid chalk stroke | 2026-09-19 |
+| 5 | 1087 | bubble_pop_oak_sienna_quill | bubble_pop | paper-cut/ink-none | Layered cut-paper cloud silhouettes & drifting confetti; Zero-ink layered paper-cut bubbles with soft offset drop shadows and rim shading; Crisp origami folded-corner cards and buttons with zero stroke and warm paper rim | 2026-09-19 |
+| 6 | 1087 | dino_run_rye_kindle_inlet | dino_run | retro-print/pulse-idle | Offset misregistration plates & halftone raster clouds; Chunky printed dino & cacti with offset ink registration stamps; Misaligned border panels and stadium buttons with offset print drop stamp | 2026-09-19 |
+| 7 | 1087 | snake_bite_gloss_yacht_leap | snake_bite | balloon-fair/wide-hud | Fairground bunting pennants & rising balloons with strings; Buoyant balloon-animal snake segments & knotted berry; Scalloped carnival marquee panels and wide-HUD top banner with divider ticks | 2026-09-19 |
+| 8 | 1087 | brick_breaker_kindle_cat_bat | brick_breaker | lava-forge/mega-simple | Halved count large incandescent embers & molten forge moon; Mega-simple monolithic forged iron slabs with single top highlight & molten core orb; Heavy riveted iron slab panels with 4 corner rivets and heavy ingot buttons | 2026-09-19 |
+| 9 | 1087 | tap_tiles_keen_zorilla_idle | tap_tiles | desert-dusk/ink-none | Sweeping desert dune bands & lazy dusk sun; Zero-contour rhythm tiles with rounded tops, 0.8u drop shadow, darken rim & solar glyphs; Rounded-top dusk dialog cards and buttons with zero stroke and warm dusk rim | 2026-09-19 |
+| 10 | 1087 | whack_mole_fly_xbox_seek | whack_mole | space-opera/pulse-idle | Ringed gas giant & constellation star vectors; Saucer-helmeted alien moles & spiked orbital space mines; Futuristic telemetry command panels and pulse-idle breathing | 2026-09-19 |
+| 11 | 1087 | memory_match_gab_let_zebra | memory_match | neon-arcade/micro-detail | Synthwave arcade perspective grid & drifting diamond nodes with accent ticks; Chamfered cyber-hex cards with inner neon hairline & corner circuit pads; Cyber-visor hexagonal panels with corner bracket ticks and digital battery life indicators | 2026-09-19 |
+| 12 | 1087 | merge_2048_urn_xenops_tan | merge_2048 | sunset-vapor/wide-hud | Segmented retro vapor sun disc with scanlines & drifting motes; Wide stadium capsule 2048 tiles with top scanline gloss bands; Full-width top banner wide-HUD with divider ticks & scanline stadium cards | 2026-09-19 |
+| 13 | 1087 | color_switch_jet_zircon_glide | color_switch | felt-fabric/mega-simple | Halved count (10) embroidered cross-stitch stars & stitched grid; Flat felt cloth disc ball with button pupil eyes & 0 shadows; Flat felt dialog cards and buttons with 1px stitched border and 0 shadows | 2026-09-19 |
+| 14 | 1087 | meteor_dodge_urial_umbra_jade | meteor_dodge | comic-halftone/ink-none | Comic halftone raster dot matrix & shaded planet orb; Sleek zero-ink pop-art rocket with swept wings & cratered meteors; Zero-ink comic thought-box cards and buttons with 0.8u drop shadows | 2026-09-19 |
+| 15 | 1087 | fish_hook_vex_rose_jetty | fish_hook | desert-dusk/micro-detail | Sweeping sunset dunes & low glowing sun with accent scrub; Streamlined low sand-fish with etched scale crescents & felucca skiff; Rounded-top dusk dialog panels with corner notch ticks and flask life badges | 2026-09-19 |
+| 16 | 1087 | block_puzzle_heron_yard_yolk | block_puzzle | clay-soft/wide-hud | Floating squishy clay dough blobs with slow oscillation; Fat rounded plasticine tetrominoes with thick highlight & deep soft shadow; Full-width top banner wide-HUD with divider ticks & pill clay dialog panels | 2026-09-19 |
+| 17 | 1087 | match_three_even_zone_blue | match_three | space-opera/ink-heavy | Deep interstellar starfield & ringed gas giant; Pointed cosmic nova crystal gems & spacecraft bulkhead enclosure; Angled telemetry HUD pill & double ink contours with 0.6u shadow | 2026-09-19 |
+| 18 | 1087 | sling_shot_hub_gecko_slow | sling_shot | neon-arcade/mega-simple | Synthwave perspective grid & retro sun horizon (halved count); Pure rectangular fortress blocks & square projectile core (0 radius, 0 shadow); Boxy rectangular cyber panels & buttons with sharp neon borders | 2026-09-19 |
+| 19 | 1087 | space_wing_faw_crane_nice | space_wing | sunset-vapor/burst-trails | Striped vapor sun sphere & pastel dusk motes; Aerodynamic stadium-wing fighter with twin thrusters & saucer foes; Stadium capsule score pill & buttons with expanding shockwave burst trails | 2026-09-19 |
+| 20 | 1087 | tower_guard_pale_eagle_nudge | tower_guard | bold-ink/ink-none | Bold graphic sun disc & diagonal terraced slopes; Fortified tower plinths & creeps defined by value contrast & soft drop shadows; Zero-ink graphic dialog panels & buttons with 0.8u drop shadow | 2026-09-19 |
+
+
+
+
+
+
+
 
 ## Game ↔ template map (reference)
 

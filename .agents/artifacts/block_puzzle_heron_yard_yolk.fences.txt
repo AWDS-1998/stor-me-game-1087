@@ -1,0 +1,317 @@
+        // ============================================================
+        // 5. SESSION CONTROL
+        // ============================================================
+
+        private void resetWorld() {
+            particles.clear();
+            floaters.clear();
+            score = 0;
+            newRecord = false;
+            shake = 0f;
+            for (int r = 0; r < ROWS; r++) {
+                clearing[r] = false;
+                for (int c = 0; c < COLS; c++) {
+                    board[r][c] = 0;
+                }
+            }
+            lines = 0;
+            level = 1;
+            combo = 0;
+            clearingCount = 0;
+            clearFlash = 0f;
+            holdKind = -1;
+            holdUsed = false;
+            nextKind = random.nextInt(SHAPES.length);
+            spawnPiece();
+        }
+
+        private void startGame() {
+            resetWorld();
+            state = STATE_PLAY;
+            sfx.play(soundOn, Sfx.POWER);
+        }
+
+        private void endGame() {
+            if (state == STATE_OVER) {
+                return;
+            }
+            state = STATE_OVER;
+            shake = 3.6f * u;
+            if (score > best) {
+                best = score;
+                newRecord = true;
+                saveBest();
+            }
+            sfx.play(soundOn, Sfx.FAIL);
+        }
+
+        // --- difficulty curve -------------------------------------------------
+        /**
+         * Gravity per row. Even at the hard floor (0.09s per row) a piece needs ~1.6s
+         * to cross the 18 row board, which is enough time to slide it anywhere - the
+         * pressure comes from stacking, never from a drop the player cannot answer.
+         */
+        private float fallInterval() {
+            float base = difficulty == 0 ? 0.85f : difficulty == 2 ? 0.45f : 0.62f;
+            float step = difficulty == 0 ? 0.05f : difficulty == 2 ? 0.035f : 0.042f;
+            float value = base - (level - 1) * step;
+            return Math.max(value, 0.09f);
+        }
+
+        private float lockDelay() {
+            return difficulty == 2 ? 0.28f : 0.45f;
+        }
+
+        private int linesPerLevel() {
+            return difficulty == 0 ? 12 : difficulty == 2 ? 7 : 10;
+        }
+
+
+        // ============================================================
+        // 6. UPDATE (game specific)
+        // ============================================================
+
+        private void update(float dt) {
+            if (w <= 0f) {
+                // the first Choreographer frame can fire before onSizeChanged()
+                return;
+            }
+            updateParticles(dt);
+            updateFloaters(dt);
+            if (shake > 0f) {
+                shake -= shake * 6f * dt;
+                if (shake < 0.2f) shake = 0f;
+            }
+            if (state == STATE_MENU) {
+                updateAttract(dt);
+                return;
+            }
+            if (state != STATE_PLAY) {
+                return;
+            }
+            if (clearingCount > 0) {
+                clearFlash -= dt * 3.4f;
+                if (clearFlash <= 0f) {
+                    applyClears();
+                }
+                return;
+            }
+            fallTimer -= dt;
+            if (fallTimer <= 0f) {
+                fallTimer = fallInterval();
+                if (canPlace(pieceRow + 1, pieceCol, pieceRot)) {
+                    pieceRow++;
+                    lockTimer = 0f;
+                } else {
+                    lockTimer += fallInterval();
+                    if (lockTimer >= lockDelay()) {
+                        lockPiece();
+                    }
+                }
+            }
+        }
+
+        /** Idle animation behind the main menu. */
+        private void updateAttract(float dt) {
+            clearFlash *= 0.94f;
+        }
+
+        private boolean filled(int kind, int rot, int r, int c) {
+            return (SHAPES[kind][rot] & (0x8000 >> (r * 4 + c))) != 0;
+        }
+
+        private boolean canPlace(int row, int col, int rot) {
+            for (int r = 0; r < 4; r++) {
+                for (int c = 0; c < 4; c++) {
+                    if (!filled(pieceKind, rot, r, c)) {
+                        continue;
+                    }
+                    int br = row + r;
+                    int bc = col + c;
+                    if (bc < 0 || bc >= COLS || br >= ROWS) {
+                        return false;
+                    }
+                    if (br >= 0 && board[br][bc] != 0) {
+                        return false;
+                    }
+                }
+            }
+            return true;
+        }
+
+        private void spawnPiece() {
+            pieceKind = nextKind;
+            nextKind = random.nextInt(SHAPES.length);
+            pieceRot = 0;
+            pieceRow = -1;
+            pieceCol = COLS / 2 - 2;
+            fallTimer = fallInterval();
+            lockTimer = 0f;
+            holdUsed = false;
+            if (!canPlace(pieceRow, pieceCol, pieceRot)) {
+                shake = 4f * u;
+                endGame();
+            }
+        }
+
+        private void move(int delta) {
+            if (canPlace(pieceRow, pieceCol + delta, pieceRot)) {
+                pieceCol += delta;
+                lockTimer = 0f;
+                // sliding is silent on purpose: one tick per cell is exhausting
+            }
+        }
+
+        /** Rotation with the usual wall kicks, so spins next to a wall still work. */
+        private void rotate() {
+            int next = (pieceRot + 1) % 4;
+            int[] kicks = {0, -1, 1, -2, 2};
+            for (int i = 0; i < kicks.length; i++) {
+                if (canPlace(pieceRow, pieceCol + kicks[i], next)) {
+                    pieceCol += kicks[i];
+                    pieceRot = next;
+                    lockTimer = 0f;
+                    sfx.play(soundOn, Sfx.WHOOSH, 1.5f);
+                    return;
+                }
+            }
+        }
+
+        private void softDrop() {
+            if (canPlace(pieceRow + 1, pieceCol, pieceRot)) {
+                pieceRow++;
+                score += 1;
+                fallTimer = fallInterval();
+            }
+        }
+
+        private void hardDrop() {
+            int drop = 0;
+            while (canPlace(pieceRow + 1, pieceCol, pieceRot)) {
+                pieceRow++;
+                drop++;
+            }
+            score += drop * 2;
+            sfx.play(soundOn, Sfx.LAND, 0.9f);
+            lockPiece();
+        }
+
+        private void holdPiece() {
+            if (holdUsed) {
+                return;
+            }
+            int previous = holdKind;
+            holdKind = pieceKind;
+            holdUsed = true;
+            if (previous < 0) {
+                spawnPiece();
+            } else {
+                pieceKind = previous;
+                pieceRot = 0;
+                pieceRow = -1;
+                pieceCol = COLS / 2 - 2;
+                if (!canPlace(pieceRow, pieceCol, pieceRot)) {
+                    endGame();
+                }
+            }
+            holdUsed = true;
+            sfx.play(soundOn, Sfx.CLICK, 0.8f);
+        }
+
+        private int ghostRow() {
+            int row = pieceRow;
+            while (canPlace(row + 1, pieceCol, pieceRot)) {
+                row++;
+            }
+            return row;
+        }
+
+        private void lockPiece() {
+            for (int r = 0; r < 4; r++) {
+                for (int c = 0; c < 4; c++) {
+                    if (!filled(pieceKind, pieceRot, r, c)) {
+                        continue;
+                    }
+                    int br = pieceRow + r;
+                    int bc = pieceCol + c;
+                    if (br >= 0 && br < ROWS && bc >= 0 && bc < COLS) {
+                        board[br][bc] = pieceKind + 1;
+                    }
+                }
+            }
+            burst(boardLeft + (pieceCol + 2) * cellSize, boardTop + (pieceRow + 2) * cellSize,
+                pieceColor(pieceKind + 1), 8);
+            clearingCount = 0;
+            for (int r = 0; r < ROWS; r++) {
+                boolean full = true;
+                for (int c = 0; c < COLS; c++) {
+                    if (board[r][c] == 0) {
+                        full = false;
+                        break;
+                    }
+                }
+                clearing[r] = full;
+                if (full) {
+                    clearingCount++;
+                }
+            }
+            if (clearingCount > 0) {
+                clearFlash = 1f;
+                sfx.play(soundOn, clearingCount >= 4 ? Sfx.POWER : Sfx.POP,
+                    clearingCount >= 4 ? 1f : 1f + clearingCount * 0.12f);
+            } else {
+                combo = 0;
+                sfx.play(soundOn, Sfx.LAND, 1.1f);
+                spawnPiece();
+            }
+        }
+
+        private void applyClears() {
+            int cleared = clearingCount;
+            for (int r = ROWS - 1; r >= 0; r--) {
+                if (!clearing[r]) {
+                    continue;
+                }
+                for (int rr = r; rr > 0; rr--) {
+                    for (int c = 0; c < COLS; c++) {
+                        board[rr][c] = board[rr - 1][c];
+                        clearing[rr] = clearing[rr - 1];
+                    }
+                }
+                for (int c = 0; c < COLS; c++) {
+                    board[0][c] = 0;
+                }
+                clearing[0] = false;
+                r++;
+            }
+            combo++;
+            int gain = LINE_SCORE[Math.min(cleared, 4)] * level + (combo - 1) * 50;
+            score += gain;
+            lines += cleared;
+            popText(w / 2f, boardTop + h * 0.18f,
+                cleared >= 4 ? "QUAD +" + gain : "+" + gain);
+            int target = 1 + lines / linesPerLevel();
+            if (target > level) {
+                level = target;
+                popText(w / 2f, boardTop + h * 0.10f, "LEVEL " + level);
+                sfx.play(soundOn, Sfx.POWER);
+            }
+            clearingCount = 0;
+            for (int r = 0; r < ROWS; r++) {
+                clearing[r] = false;
+            }
+            spawnPiece();
+        }
+
+        private int pieceColor(int value) {
+            switch ((value - 1) % 7) {
+                case 0: return BlockPuzzleStyle.PROP_COLOR;
+                case 1: return BlockPuzzleStyle.BONUS_COLOR;
+                case 2: return BlockPuzzleStyle.PROP_ALT;
+                case 3: return BlockPuzzleStyle.HERO_COLOR;
+                case 4: return BlockPuzzleStyle.SCENE_FAR;
+                case 5: return BlockPuzzleStyle.DANGER_COLOR;
+                default: return BlockPuzzleStyle.HERO_SHADE;
+            }
+        }
+

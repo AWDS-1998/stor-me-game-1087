@@ -1,0 +1,8 @@
+Full path of project : /Volumes/Lexar/desktop/projects/clickup/01-me/flutter-apps/three-apps/java/games/stor-me-game-1087/block_stack_panda_krill_aim
+App version : 37.37.37
+App name : Block Stack Panda Krill Aim
+Package name : com.block.stack.panda.krill.aim
+Language : Java (Pure Android)
+########################
+Short description (80 chars) : 
+Long description (features from code) : 
