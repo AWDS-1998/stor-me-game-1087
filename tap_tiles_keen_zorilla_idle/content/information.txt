@@ -4,5 +4,20 @@ App name : Tap Tiles Keen Zorilla Idle
 Package name : com.tap.tiles.keen.zorilla.idle
 Language : Java (Pure Android)
 ########################
-Short description (80 chars) : 
+Short description (80 chars) : Strike falling melody tiles along desert lanes with exact musical timing.
 Long description (features from code) : 
+Strike falling melody tiles along desert lanes with exact musical timing. Reacting to cascading notes across four channels creates a cohesive melodic flow.
+
+Descent velocity speeds up steadily as your flawless streak extends. Tapping an unoccupied lane or letting a note glide past the hit marker ends the song attempt.
+
+Three challenge settings adjust fall velocity and accuracy timing windows. Easy mode establishes gentle scroll speeds starting at fifty-eight units with generous strike margins. Normal mode balances tempo across seventy-six units of fall speed. Hard mode accelerates descent to ninety-six units and requires pinpoint accuracy on every tile hit.
+
+Performance scores across all skill tiers and audio toggles save locally in device storage. The title functions fully offline with zero permission requests. Experience rhythm action without advertisements, in-app billing, user logins, or telemetry scripts.
+
+Feature bullets:
+- Four-lane touch rhythm gameplay with crisp audio feedback
+- Three difficulty settings adjusting scroll velocity and timing leniency
+- Local performance tracking across every difficulty mode
+- Desert dusk visual theme featuring solar glyphs and dune contours
+- Fully playable offline without requiring device permissions
+- Pure musical cadence fun without logins or paywalls

@@ -4,5 +4,20 @@ App name : Bubble Pop Oak Sienna Quill
 Package name : com.bubble.pop.oak.sienna.quill
 Language : Java (Pure Android)
 ########################
-Short description (80 chars) : 
+Short description (80 chars) : Launch colorful paper spheres to clear descending rows before time elapses.
 Long description (features from code) : 
+Launch colorful paper spheres to clear descending clusters before space vanishes. Connecting triplet clusters of identical hues detaches hanging bubbles from the canopy.
+
+Overhead clusters descend one step whenever aiming shots fail to produce a match. Allowing any hanging cutout sphere to cross the lower threshold ends the puzzle session.
+
+Three distinct challenge settings determine palette complexity and cluster drop triggers. Easy mode features three vibrant tones across four starting rows and grants nine misses before descending. Normal mode employs four shades across five rows. Hard mode challenges players with five palette values, six initial rows, and ceiling drops after only five misses.
+
+Cleared stage scores for each skill bracket and sound toggles save directly on device. The title requires no internet access or runtime permissions. Enjoy relaxing match action without advertisements, digital transactions, analytics, or user accounts.
+
+Feature bullets:
+- Intuitive trajectory aiming and paper sphere shooting
+- Three challenge brackets scaling color variety and miss allowances
+- Local score retention across all difficulty settings
+- Paper-cut artistic presentation with soft dimensional shading
+- Complete offline capability with zero system permissions
+- Calm puzzle experience without commercial interruptions

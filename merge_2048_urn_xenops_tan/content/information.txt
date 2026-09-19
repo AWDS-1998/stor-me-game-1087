@@ -4,5 +4,20 @@ App name : Merge 2048 Urn Xenops Tan
 Package name : com.merge.g2048.urn.xenops.tan
 Language : Java (Pure Android)
 ########################
-Short description (80 chars) : 
+Short description (80 chars) : Combine matching numbered tiles across the vapor grid to reach higher totals.
 Long description (features from code) : 
+Combine matching numbered tiles across the vapor grid to reach higher totals. Swiping four cardinal directions slides every slab simultaneously into available cells.
+
+Usable grid space diminishes as higher denomination blocks accumulate in corners. Reaching a field layout with zero valid moves or matching neighbors concludes the run.
+
+Three challenge levels influence starting setups and block generation probabilities. Easy mode populates five starting spaces and maintains a slight five percent quad-number spawn rate. Normal mode presents standard dual-tile starts with fifteen percent quad spawns. Hard mode aggressively drops numerical fours at thirty-five percent probability to crowd grid lanes rapidly.
+
+High score achievements per challenge bracket and audio toggles save in local device memory. The puzzle functions completely offline without internet or hardware permissions. Enjoy sliding math strategy without advertisements, paywalls, user profiles, or external data tracking.
+
+Feature bullets:
+- Smooth directional swipe controls for sliding entire board grids
+- Three difficulty levels tuning tile spawn values and board density
+- Local achievement records saved per difficulty bracket on device
+- Sunset vapor visual presentation with glowing scanlines
+- Fully functional offline without internet access permissions
+- Relaxing numbers puzzle devoid of promotional popups

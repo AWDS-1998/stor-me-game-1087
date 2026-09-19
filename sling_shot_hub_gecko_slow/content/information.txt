@@ -4,5 +4,20 @@ App name : Sling Shot Hub Gecko Slow
 Package name : com.sling.shot.hub.gecko.slow
 Language : Java (Pure Android)
 ########################
-Short description (80 chars) : 
+Short description (80 chars) : Aim and launch neon kinetic projectiles to demolish defended fortress blocks.
 Long description (features from code) : 
+Aim and launch neon kinetic projectiles to demolish defended fortress blocks. Adjusting trajectory angle and slingshot tension sends destructive shots into structural weak points.
+
+Available ammunition supplies are limited for each fortified puzzle level. Expending every projectile without shattering all highlighted core elements results in mission defeat.
+
+Three challenge modes adjust structural durability and target core counts. Easy mode grants generous ammunition reserves across towers with two core units. Normal mode provides balanced ammo for towers with three target pins. Hard mode restricts shot inventory while adding extra reinforced slabs and four objective cores.
+
+Demolition records for each challenge mode and audio toggles remain saved in local storage. The game works fully offline without requesting runtime permissions. Enjoy physics destruction puzzles without advertisements, in-app purchases, accounts, or data tracking.
+
+Feature bullets:
+- Intuitive slingshot pull, trajectory aim, and release controls
+- Three difficulty modes tuning ammo allowances and target complexity
+- Local high score logging per difficulty tier on device
+- Neon arcade aesthetic with glowing vector grids and crisp outlines
+- Runs completely offline without internet or hardware access
+- Pure physics destruction gameplay devoid of charges

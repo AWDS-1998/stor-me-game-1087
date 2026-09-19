@@ -4,5 +4,20 @@ App name : Block Puzzle Heron Yard Yolk
 Package name : com.block.puzzle.heron.yard.yolk
 Language : Java (Pure Android)
 ########################
-Short description (80 chars) : 
+Short description (80 chars) : Rotate and position falling clay tetromino shapes to clear full grid rows.
 Long description (features from code) : 
+Rotate and position falling clay tetromino shapes to clear full grid rows. Arranging diverse block geometries into solid horizontal lines clears space and scores points.
+
+Descent speeds accelerate as cleared rows accumulate across the playboard. Allowing placed clay pieces to stack up and breach the upper boundary line ends the puzzle round.
+
+Three challenge tiers control gravitational descent intervals and piece lock timing. Easy mode allows eighty-five hundredths of a second per row drop with generous lock leeway. Normal mode balances gravity at sixty-two hundredths of a second. Hard mode accelerates drops to forty-five hundredths of a second with rapid piece locking.
+
+High scores for each challenge mode and audio toggles save directly in local storage. The mobile app functions completely offline without requesting system permissions. Enjoy tactical falling block gameplay without advertisements, in-app purchases, accounts, or telemetry.
+
+Feature bullets:
+- Classic tetromino rotation, lateral placement, and hard drop controls
+- Three challenge tiers regulating fall gravity and piece lock times
+- Local score retention across all difficulty modes on device
+- Clay-soft artistic style with squishy dimensional blocks
+- Plays without wifi or background network requirements
+- Clean geometric puzzle action devoid of fees or logins

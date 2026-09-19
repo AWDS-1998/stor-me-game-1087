@@ -4,5 +4,20 @@ App name : Whack Mole Fly Xbox Seek
 Package name : com.whack.mole.fly.xbox.seek
 Language : Java (Pure Android)
 ########################
-Short description (80 chars) : 
+Short description (80 chars) : Target alien invaders popping from lunar craters while avoiding spiked mines.
 Long description (features from code) : 
+Target alien invaders popping from lunar craters while avoiding spiked mines. Quick reflex taps clear extraterrestrial foes before they vanish back underground.
+
+Emergence tempos quicken as countdown seconds dwindle toward mission completion. Striking an explosive spiked trap immediately subtracts valuable points and interrupts your streak.
+
+Three challenge modes adjust alien visibility windows and hazard frequency. Easy mode allows invaders to linger for a full second with rare ten percent trap occurrences. Normal mode reduces exposure to seventy-two hundredths of a second. Hard mode tests elite reflexes with fifty-two hundredth second popups and thirty percent hazard frequency.
+
+Score records across challenge tiers and audio choices persist directly on local storage. The game works entirely offline without requesting system access permissions. Enjoy reaction arcade tapping without advertisements, premium purchases, user profiles, or tracking routines.
+
+Feature bullets:
+- Fast reflex tapping action across cratered alien outposts
+- Three difficulty modes adjusting popup duration and mine danger
+- Local score logging for each difficulty tier on device
+- Space opera visual style featuring planetary rings and starfields
+- Operates completely offline without network connections
+- Clean arcade tapping devoid of accounts or purchases

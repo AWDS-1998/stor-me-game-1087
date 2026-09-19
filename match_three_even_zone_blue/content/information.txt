@@ -4,5 +4,20 @@ App name : Match Three Even Zone Blue
 Package name : com.match.three.even.zone.blue
 Language : Java (Pure Android)
 ########################
-Short description (80 chars) : 
+Short description (80 chars) : Swap adjacent cosmic crystal gems to trigger explosive triple-gem combos.
 Long description (features from code) : 
+Swap adjacent cosmic crystal gems to trigger explosive triple-gem combos. Aligning three or more matching crystals clears them from the board and triggers cascades.
+
+Turn counters tick downward with each crystal shift as you strive toward the quota target. Exhausting your remaining turns before completing the required match goal ends the stage.
+
+Three challenge tiers set grid color variety, turn allowances, and target quotas. Easy mode features five gem colors with thirty moves to reach a quota of twenty matches. Normal mode adds a sixth color with twenty-five turns for equal matches. Hard mode demands tactical mastery with seven gem colors, thirty target matches, and twenty shifts.
+
+Stage records across all challenge brackets and audio settings persist locally on your gadget. This offline puzzle requires no network access or special permissions. Experience crystal matching without advertisements, premium currencies, accounts, or analytics.
+
+Feature bullets:
+- Grid-based gem swapping mechanics with cascading combinations
+- Three difficulty tiers adjusting color pools, move counts, and quotas
+- Local record logging per difficulty tier on device
+- Space opera presentation with cosmic gems and starfield vistas
+- Functions without device permission requests or internet
+- Satisfying match puzzle devoid of logins or payments

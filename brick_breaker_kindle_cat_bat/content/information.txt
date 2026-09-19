@@ -4,5 +4,20 @@ App name : Brick Breaker Kindle Cat Bat
 Package name : com.brick.breaker.kindle.cat.bat
 Language : Java (Pure Android)
 ########################
-Short description (80 chars) : 
+Short description (80 chars) : Deflect molten iron spheres with your paddle to shatter fortified slabs.
 Long description (features from code) : 
+Deflect molten iron spheres with your paddle to shatter fortified slabs. Strategic deflector angles direct the orb into tightly packed ingot clusters.
+
+Ball speed accelerates with every rebound against defensive plates and side bumpers. Letting the glowing sphere slip past your striker perimeter costs a life until reserves deplete.
+
+Three challenge options scale striker span, rebound velocity, and defensive layers. Easy mode provides a broad thirty-unit striker with four slab rows and zero reinforced blocks. Normal mode sets a twenty-four unit deflector bar across five slab layers. Hard mode narrows the plate to eighteen units, accelerates rebound velocity to one-hundred-sixteen units, and adds reinforced iron blocks.
+
+High scores for each challenge tier and sound preferences persist locally on your gadget. This offline release operates without permissions or network connectivity. Enjoy arcade action without advertisements, microtransactions, account requirements, or data tracking.
+
+Feature bullets:
+- Angle-sensitive paddle deflection mechanics
+- Three difficulty options scaling paddle dimensions and brick tiers
+- Local score retention across all difficulty brackets on device
+- Lava forge aesthetic with riveted plates and molten embers
+- Operates completely offline with zero system permissions
+- Classic brick breaker gameplay devoid of promotions

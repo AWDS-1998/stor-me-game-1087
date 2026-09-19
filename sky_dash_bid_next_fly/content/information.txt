@@ -4,5 +4,20 @@ App name : Sky Dash Bid Next Fly
 Package name : com.sky.dash.bid.next.fly
 Language : Java (Pure Android)
 ########################
-Short description (80 chars) : 
+Short description (80 chars) : Flap through narrow gate gaps and navigate floating obstacle courses.
 Long description (features from code) : 
+Flap through narrow gate gaps while maintaining steady flight elevation. Precise taps keep your winged character cruising smoothly through mid-air corridors.
+
+Forward cruising velocity accelerates as distance increases, narrowing reaction windows. Colliding with upper gate beams, lower pillars, or ground terrain halts flight immediately.
+
+Three challenge modes calibrate corridor dimensions and cruising tempo. Easy provides a wide thirty-four unit gap with relaxed pipe frequency. Normal delivers standard thirty-unit openings with balanced obstacle flow. Hard restricts passage to twenty-five units with swift travel and brisk wing velocity.
+
+Session records per difficulty mode and sound choices persist locally on the gadget. Play continues without network connections or hardware permissions. Enjoy streamlined flying without advertisements, premium store bundles, user tracking, or account sign-ups.
+
+Feature bullets:
+- One-touch flight control tailored for rapid reflexes
+- Three challenge modes adjusting gate clearance and travel speed
+- Local record storage per skill level on gadget
+- Pop sticker visual presentation with wide telemetry display
+- Works fully offline without network access requirements
+- Direct aerial gameplay devoid of promotions or paid features

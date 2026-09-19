@@ -4,5 +4,20 @@ App name : Fruit Slice Even Lac Dale
 Package name : com.fruit.slice.even.lac.dale
 Language : Java (Pure Android)
 ########################
-Short description (80 chars) : 
+Short description (80 chars) : Slice thrown jungle produce with swift swipes while dodging explosive traps.
 Long description (features from code) : 
+Slice thrown jungle produce with swift finger swipes across the display. Carving ripe fruits mid-air before they drop tests your visual speed and coordination.
+
+Fruit volleys launch at increasing frequencies as your combo builds. Letting three uncut items plummet past the display bottom or striking an explosive trap terminates the round.
+
+Three difficulty settings modify toss cadence and hazard distribution. Easy mode launches small batches every one and a quarter seconds with rare eight percent explosive traps. Normal mode introduces medium waves at steady tempos. Hard mode unleashes dense volleys every two-thirds of a second with twenty-two percent explosive traps.
+
+Personal high records across every tier and audio toggles remain stored on your device. The application functions completely offline without requesting system permissions. Enjoy focused slicing action without advertisements, in-app purchases, user profiles, or tracking routines.
+
+Feature bullets:
+- Fluid touch slicing mechanics with dynamic blade trails
+- Three difficulty brackets altering volley tempo and trap frequency
+- Device-stored personal records for each challenge setting
+- Jungle canopy art direction featuring thick ink outlines
+- Runs offline without any android permissions needed
+- Pure arcade action devoid of ads, accounts, or payments

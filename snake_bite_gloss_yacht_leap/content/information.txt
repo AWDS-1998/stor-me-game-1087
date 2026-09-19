@@ -4,5 +4,20 @@ App name : Snake Bite Gloss Yacht Leap
 Package name : com.snake.bite.gloss.yacht.leap
 Language : Java (Pure Android)
 ########################
-Short description (80 chars) : 
+Short description (80 chars) : Navigate a balloon serpent across the fairground to collect tasty fruit.
 Long description (features from code) : 
+Navigate a balloon serpent across the fairground grid to collect tasty treats. Every item consumed extends your tail length and challenges spatial pathing.
+
+Slithering speed intensifies as the serpent elongates across the carnival grounds. Crashing into your trailing body segments or peripheral borders halts the run instantly.
+
+Three difficulty levels adjust slithering cadence and boundary rules. Easy mode provides a leisurely travel pace and permits the serpent to wrap safely through perimeter borders. Normal mode tightens movement speed while making walls impassable. Hard mode demands instant turns with aggressive speed progression and lethal borders.
+
+Point milestones for each skill tier and audio settings are preserved locally on your device. The app operates offline with zero system permissions requested. Enjoy classic grid action without advertisements, microtransactions, tracking tools, or registrations.
+
+Feature bullets:
+- Responsive directional swipe controls for agile maneuvering
+- Three difficulty levels tuning movement intervals and border rules
+- Local point milestone storage for each difficulty level
+- Balloon fair art aesthetic with scalloped carnival marquees
+- Plays without network access or system permissions
+- Traditional arcade action devoid of ads, logins, or fees

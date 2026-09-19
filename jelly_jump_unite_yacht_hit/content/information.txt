@@ -4,5 +4,20 @@ App name : Jelly Jump Unite Yacht Hit
 Package name : com.jelly.jump.unite.yacht.hit
 Language : Java (Pure Android)
 ########################
-Short description (80 chars) : 
+Short description (80 chars) : Bounce upward across candy platforms and climb through pastel clouds.
 Long description (features from code) : 
+Bounce upward across rising candy platforms to climb as high as possible. Guiding your jelly jumper from ledge to ledge requires careful positioning and steady rhythm.
+
+Ascending higher increases the pace as lower stepping blocks drop away beneath your feet. Missing a foothold or landing on hazardous spikes causes your hero to tumble and concludes the attempt.
+
+Three distinct difficulty settings calibrate vertical spacing and obstacle frequency. Easy mode spaces footholds at fifty-five percent of maximum jump rise with gentle gravity. Normal mode spaces ledges at sixty-six percent of jump reach with moderate moving targets. Hard mode stretches interval spacing to seventy-eight percent of reach with brisk gravity, fragile surfaces, and frequent spikes.
+
+Scores for each difficulty tier and audio toggles save locally on your device. The app operates completely offline without requesting device permissions. Experience pure arcade climbing without advertisements, in-app purchases, external tracking, or user registrations.
+
+Feature bullets:
+- Responsive touch controls for guiding aerial bounces
+- Three difficulty settings tuning platform gaps and hazards
+- Local high score tracking per challenge tier
+- Glossy candy art direction with floating pastel bubbles
+- Fully playable offline without internet connectivity
+- Clean arcade experience devoid of commercials or purchases
